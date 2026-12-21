@@ -1,10 +1,8 @@
-// Native Android gallery bridge. In the browser this safely becomes a no-op.
-let albumCache = new Map();
-
-function nativeMedia() {
+// Native Android gallery bridge. Browser builds safely fall back to IndexedDB.
+function nativeGallery() {
   const cap = globalThis.Capacitor;
   if (!cap) return null;
-  return cap?.Plugins?.Media || cap?.registerPlugin?.('Media');
+  return cap?.Plugins?.NativeGallery || cap?.registerPlugin?.('NativeGallery');
 }
 
 function dataUrl(blob) {
@@ -16,30 +14,17 @@ function dataUrl(blob) {
   });
 }
 
-async function albumIdentifier(media, name) {
-  if (albumCache.has(name)) return albumCache.get(name);
-  const { albums = [] } = await media.getAlbums();
-  const path = (await media.getAlbumsPath?.())?.path || '';
-  let album = albums.find((a) => a.name === name && (!path || String(a.identifier).startsWith(path)));
-  if (!album) {
-    await media.createAlbum({ name });
-    const updated = await media.getAlbums();
-    album = updated.albums?.find((a) => a.name === name && (!path || String(a.identifier).startsWith(path))) || updated.albums?.find((a) => a.name === name);
-  }
-  if (!album?.identifier) throw new Error('Album could not be created');
-  albumCache.set(name, album.identifier);
-  return album.identifier;
-}
-
 export async function saveToNativeGallery(blob, albumName, type, filename) {
-  const media = nativeMedia();
-  if (!media || !albumName || !blob) return false;
+  const gallery = nativeGallery();
+  if (!gallery || !albumName || !blob) return false;
   try {
-    const albumIdentifier = await albumIdentifier(media, albumName);
-    const path = await dataUrl(blob);
-    const opts = { path, albumIdentifier, fileName: filename };
-    if (type === 'video') await media.saveVideo(opts);
-    else await media.savePhoto(opts);
+    await gallery.saveMedia({
+      data: await dataUrl(blob),
+      albumName,
+      type,
+      mimeType: blob.type || (type === 'video' ? 'video/webm' : 'image/jpeg'),
+      fileName: filename,
+    });
     return true;
   } catch (error) {
     console.warn('Native gallery save failed; local app copy is still available.', error);

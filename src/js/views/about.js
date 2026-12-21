@@ -9,7 +9,7 @@ export async function mount(root) {
   root.innerHTML = `
   <section class="page about">
     <header class="page-h"><a class="cbtn" href="#/settings" aria-label="${t('back')}">${icon('back')}</a><h1>${t('aboutTitle')}</h1></header>
-    <div class="card hero"><img src="./icons/icon.svg" width="72" height="72" alt=""><h2>MahmoudCam</h2><p>${t('appTagline')}</p>
+    <div class="card hero"><img src="./icons/icon.svg" width="72" height="72" alt=""><h2>Mahmoud &amp; Abdulhay</h2><p>${t('appTagline')}</p>
       <small>${t('version')} ${version}</small></div>
     <div class="card"><h3>${t('featuresTitle')}</h3><ul class="feats">${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<li>${icon('check', 18)}<span>${t('feat' + n)}</span></li>`).join('')}</ul></div>
     <div class="card install"></div>

@@ -84,10 +84,10 @@ MIT License
 
 ## Android APK
 
-المشروع يحتوي الآن على مشروع Capacitor Android داخل `android/`. نسخة Android تستخدم `@capacitor-community/media` لإنشاء ألبوم لكل مجلد وحفظ الصور والفيديوهات في معرض الهاتف. المسار يكون مثل:
+المشروع يحتوي الآن على مشروع Capacitor Android داخل `android/`. نسخة Android تستخدم جسرًا أصليًا عبر Android MediaStore لإنشاء مسار لكل مجلد وحفظ الصور والفيديوهات في معرض الهاتف. المسار يكون مثل:
 
 ```text
-Pictures/MahmoudCam/<folder-name>
+Pictures/Mahmoud & Abdulhay/<folder-name>
 ```
 
 لبناء APK على جهاز مثبت عليه Android Studio وAndroid SDK:

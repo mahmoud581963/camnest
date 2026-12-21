@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">MahmoudCam</string>
-    <string name="title_activity_main">MahmoudCam</string>
+    <string name="app_name">Mahmoud &amp; Abdulhay</string>
+    <string name="title_activity_main">Mahmoud &amp; Abdulhay</string>
     <string name="package_name">com.mahmoud.cam</string>
     <string name="custom_url_scheme">com.mahmoud.cam</string>
 </resources>

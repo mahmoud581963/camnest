@@ -7,7 +7,7 @@ export function mount(root, { navigate }) {
   let i = 0;
   root.innerHTML = `
   <section class="onb">
-    <div class="onb-logo"><img src="./icons/icon.svg" alt="" width="72" height="72"><h1>MahmoudCam</h1><p>${t('appTagline')}</p></div>
+    <div class="onb-logo"><img src="./icons/icon.svg" alt="" width="72" height="72"><h1>Mahmoud &amp; Abdulhay</h1><p>${t('appTagline')}</p></div>
     <div class="onb-slides">${slides.map(([ic, k], n) => `
       <div class="onb-slide" data-n="${n}">${icon(ic, 56)}<h2>${t(k + 't')}</h2><p>${t(k + 'd')}</p></div>`).join('')}</div>
     <div class="dots">${slides.map((_, n) => `<i data-d="${n}"></i>`).join('')}</div>

@@ -1,7 +1,7 @@
 {
   "name": "mahmoudcam",
   "version": "1.0.0",
-  "description": "MahmoudCam - a photography app (installable PWA, zero dependencies)",
+  "description": "Mahmoud & Abdulhay - camera, folders and gallery",
   "type": "module",
   "private": true,
   "license": "MIT",
@@ -15,7 +15,6 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@capacitor-community/media": "^8.0.1",
     "@capacitor/android": "^9.2.0",
     "@capacitor/cli": "^8.7.1",
     "@capacitor/core": "^9.2.0"
