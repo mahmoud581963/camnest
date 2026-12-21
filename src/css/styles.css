@@ -96,6 +96,9 @@ select { background: var(--surface2); border: 1px solid var(--line); border-radi
 
 /* camera */
 .cam { height: 100%; display: flex; flex-direction: column; background: #000; color: #fff; }
+.cam-folder { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; background: #181b22; color: #fff; font-size: 13px; }
+.cam-folder span { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cam-folder button { color: var(--accent); font-size: 12px; font-weight: 600; }
 .cam-top { display: flex; justify-content: space-around; padding: 6px 8px; }
 .cam-wrap { flex: 1; min-height: 0; display: grid; place-items: center; }
 .vf { position: relative; overflow: hidden; background: #111; border-radius: 6px; }
@@ -132,6 +135,15 @@ select { background: var(--surface2); border: 1px solid var(--line); border-radi
 
 /* gallery */
 .gal { padding-bottom: 24px; }
+.folders { display: grid; gap: 8px; }
+.folder-card { display: flex; align-items: stretch; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.folder-open { flex: 1; min-width: 0; display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr 1fr; align-items: center; column-gap: 10px; padding: 10px 12px; text-align: start; }
+.folder-open .ic { grid-row: 1 / 3; color: var(--accent); }
+.folder-open strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.folder-open small { color: var(--muted); }
+.folder-cam { width: 52px; display: grid; place-items: center; color: var(--accent); border-inline-start: 1px solid var(--line); }
+.folder-empty { color: var(--muted); display: flex; align-items: center; gap: 8px; padding: 8px 2px; font-size: 13px; }
+.folder-tools { display: flex; gap: 8px; }
 .tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .tabs button { padding: 7px 16px; border-radius: 999px; background: var(--surface2); font-size: 13px; color: var(--muted); }
 .tabs button.on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }

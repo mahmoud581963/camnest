@@ -30,6 +30,7 @@ const P = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   play: '<path d="M8 5l11 7-11 7z"/>',
   video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
 };
 
 export const icon = (n, s = 24) =>
@@ -65,4 +66,4 @@ export function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 export const extOf = (it) => (it.type === 'video' ? ((it.blob.type || '').includes('mp4') ? 'mp4' : 'webm') : 'jpg');
-export const fileName = (it) => `camnest-${new Date(it.created).toISOString().replace(/[:.]/g, '-').slice(0, 19)}.${extOf(it)}`;
+export const fileName = (it) => `MahmoudCam-${new Date(it.created).toISOString().replace(/[:.]/g, '-').slice(0, 19)}.${extOf(it)}`;

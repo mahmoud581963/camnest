@@ -1,7 +1,7 @@
 {
-  "name": "camNest",
-  "short_name": "camNest",
-  "description": "Your pocket photo studio",
+  "name": "MahmoudCam",
+  "short_name": "MahmoudCam",
+  "description": "Camera, folders and gallery",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

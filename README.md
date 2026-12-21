@@ -1,10 +1,10 @@
-# camNest
+# MahmoudCam
 
-محاكاة لتطبيق تصوير اسمه **camNest** — تطبيق ويب قابل للتثبيت (PWA) بدون أي اعتماديات خارجية.
-*A simulation of a photography app called camNest: an installable PWA with zero dependencies.*
+محاكاة لتطبيق تصوير اسمه **MahmoudCam** — تطبيق ويب قابل للتثبيت (PWA) بدون أي اعتماديات خارجية.
+*A simulation of a photography app called MahmoudCam: an installable PWA with zero dependencies.*
 
-> **ملاحظة / Note:** هذا المشروع **محاكاة** مبنية على وصف "برنامج تصوير عادي". لم أجد برنامجاً رسمياً باسم camNest لأستخرج منه الصفحات، فالصفحات والميزات هنا هي المعتاد في تطبيقات الكاميرا. إذا عندك لقطات شاشة أو وصف للبرنامج الأصلي فيمكن تعديلها بسهولة.
-> This is a simulation based on the description "a regular photography app". No official "camNest" product was found, so pages/features follow typical camera apps.
+> **ملاحظة / Note:** هذا المشروع **محاكاة** مبنية على وصف "برنامج تصوير عادي". لم أجد برنامجاً رسمياً باسم MahmoudCam لأستخرج منه الصفحات، فالصفحات والميزات هنا هي المعتاد في تطبيقات الكاميرا. إذا عندك لقطات شاشة أو وصف للبرنامج الأصلي فيمكن تعديلها بسهولة.
+> This is a simulation based on the description "a regular photography app". No official "MahmoudCam" product was found, so pages/features follow typical camera apps.
 
 ## الصفحات / Pages
 

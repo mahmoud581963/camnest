@@ -70,13 +70,17 @@ function beep() {
 }
 const toBlob = (c, type = 'image/jpeg', q = 0.92) => new Promise((r) => c.toBlob(r, type, q));
 
-export async function mount(root, { navigate }) {
+export async function mount(root, { arg, navigate }) {
   const S = { mode: 'photo', filter: 'none', timer: 0, flash: false, zoom: 1, facing: settings.facing, grid: settings.grid };
   let stream = null, useVideo = false, raf = 0, rec = null, recTimer = 0, cancelCd = null, busy = false;
   let thumbUrl = '', last = null, ro = null, dead = false;
+  const folderId = arg || null;
+  let folderName = '';
+  if (folderId) folderName = (await db.getFolder(folderId))?.name || '';
 
   root.innerHTML = `
   <section class="cam">
+    ${folderId ? `<div class="cam-folder"><span>${icon('folder', 16)} ${folderName}</span><button data-act="folder-gallery">${t('openFolder')}</button></div>` : ''}
     <div class="cam-top">
       <button class="cbtn" data-act="flash" aria-label="${t('flash')}"></button>
       <button class="cbtn" data-act="timer" aria-label="${t('timer')}"></button>
@@ -211,7 +215,7 @@ export async function mount(root, { navigate }) {
       flashFx(); beep();
       const c = grab();
       const blob = await toBlob(c);
-      const item = await db.add({ type: 'photo', blob, w: c.width, h: c.height, fav: false, mode: S.mode, filter: S.filter, size: blob.size });
+      const item = await db.add({ type: 'photo', blob, w: c.width, h: c.height, fav: false, mode: S.mode, filter: S.filter, size: blob.size, folderId });
       setThumb(item); toast(t('saved'));
     } finally { busy = false; }
   }
@@ -228,7 +232,7 @@ export async function mount(root, { navigate }) {
     r.onstop = async () => {
       clearInterval(recTimer); recBadge.hidden = true; shutter.classList.remove('rec'); rec = null;
       const blob = new Blob(chunks, { type: r.mimeType || mime || 'video/webm' });
-      const item = await db.add({ type: 'video', blob, thumb: thumbBlob, w: poster.width, h: poster.height, fav: false, size: blob.size, duration: (Date.now() - t0) / 1000 });
+      const item = await db.add({ type: 'video', blob, thumb: thumbBlob, w: poster.width, h: poster.height, fav: false, size: blob.size, duration: (Date.now() - t0) / 1000, folderId });
       setThumb(item); toast(t('saved'));
     };
     r.start(500); rec = r;
@@ -241,6 +245,7 @@ export async function mount(root, { navigate }) {
 
   root.addEventListener('click', async (e) => {
     const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.act === 'folder-gallery') return navigate('#/gallery/' + folderId);
     if (b.dataset.mode) { if (rec) return; S.mode = b.dataset.mode; return syncUI(); }
     if (b.dataset.f) { S.filter = b.dataset.f; return syncUI(); }
     if (b.dataset.z) { S.zoom = +b.dataset.z; return syncUI(); }
