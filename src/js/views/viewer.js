@@ -66,8 +66,13 @@ export async function mount(root, { arg, navigate }) {
     if (act === 'download') download(it.blob, fileName(it));
     if (act === 'share') {
       const f = new File([it.blob], fileName(it), { type: it.blob.type });
-      if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch { /* cancelled */ } }
-      else { toast(t('shareFail')); download(it.blob, fileName(it)); }
+      try {
+        if (navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f], title: fileName(it) });
+        else if (navigator.share) await navigator.share({ title: fileName(it), text: fileName(it) });
+        else { toast(t('shareFail')); download(it.blob, fileName(it)); }
+      } catch (error) {
+        if (error?.name !== 'AbortError') { toast(t('shareFail')); download(it.blob, fileName(it)); }
+      }
     }
     if (act === 'del') {
       if (!confirm(t('deleteOne'))) return;
