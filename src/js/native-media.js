@@ -3,7 +3,8 @@ let albumCache = new Map();
 
 function nativeMedia() {
   const cap = globalThis.Capacitor;
-  return cap?.isNativePlatform?.() ? cap?.Plugins?.Media : null;
+  if (!cap?.isNativePlatform?.()) return null;
+  return cap?.Plugins?.Media || cap?.registerPlugin?.('Media');
 }
 
 function dataUrl(blob) {
