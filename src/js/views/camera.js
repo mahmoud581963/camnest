@@ -3,6 +3,7 @@ import { settings, save } from '../store.js';
 import * as db from '../db.js';
 import { PRESETS, merge, toCss, drawFiltered } from '../filters.js';
 import { icon, toast, $, $$ } from '../ui.js';
+import { saveToNativeGallery } from '../native-media.js';
 
 const MODES = ['photo', 'portrait', 'night', 'square', 'video'];
 const MODE_F = { night: { brightness: 1.3, contrast: 1.1, saturate: 1.1 } };
@@ -70,8 +71,8 @@ function beep() {
 }
 const toBlob = (c, type = 'image/jpeg', q = 0.92) => new Promise((r) => c.toBlob(r, type, q));
 
-export async function mount(root, { arg, navigate }) {
-  const S = { mode: 'photo', filter: 'none', timer: 0, flash: false, zoom: 1, facing: settings.facing, grid: settings.grid };
+export async function mount(root, { arg, subarg, navigate }) {
+  const S = { mode: subarg === 'video' ? 'video' : 'photo', filter: 'none', timer: 0, flash: false, zoom: 1, facing: settings.facing, grid: settings.grid };
   let stream = null, useVideo = false, raf = 0, rec = null, recTimer = 0, cancelCd = null, busy = false;
   let thumbUrl = '', last = null, ro = null, dead = false;
   const folderId = arg || null;
@@ -216,6 +217,7 @@ export async function mount(root, { arg, navigate }) {
       const c = grab();
       const blob = await toBlob(c);
       const item = await db.add({ type: 'photo', blob, w: c.width, h: c.height, fav: false, mode: S.mode, filter: S.filter, size: blob.size, folderId });
+      if (folderName) await saveToNativeGallery(blob, folderName, 'photo', `MahmoudCam-${Date.now()}.jpg`);
       setThumb(item); toast(t('saved'));
     } finally { busy = false; }
   }
@@ -233,6 +235,7 @@ export async function mount(root, { arg, navigate }) {
       clearInterval(recTimer); recBadge.hidden = true; shutter.classList.remove('rec'); rec = null;
       const blob = new Blob(chunks, { type: r.mimeType || mime || 'video/webm' });
       const item = await db.add({ type: 'video', blob, thumb: thumbBlob, w: poster.width, h: poster.height, fav: false, size: blob.size, duration: (Date.now() - t0) / 1000, folderId });
+      if (folderName) await saveToNativeGallery(blob, folderName, 'video', `MahmoudCam-${Date.now()}.webm`);
       setThumb(item); toast(t('saved'));
     };
     r.start(500); rec = r;

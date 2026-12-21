@@ -34,8 +34,17 @@ export async function mount(root, { arg, navigate }) {
     const host = $(root, '.folders');
     if (!host) return;
     host.innerHTML = folders.length ? folders.map((f) => {
-      const count = items.filter((i) => i.folderId === f.id).length;
-      return `<div class="folder-card"><button class="folder-open" data-folder="${f.id}">${icon('folder', 28)}<strong>${escapeHtml(f.name)}</strong><small>${t('folderItems', count)}</small></button><button class="folder-cam" data-folder-camera="${f.id}" aria-label="${t('folderCamera')}">${icon('camera', 20)}</button></div>`;
+      const media = items.filter((i) => i.folderId === f.id);
+      const count = media.length;
+      const photos = media.filter((i) => i.type === 'photo').length;
+      const videos = media.filter((i) => i.type === 'video').length;
+      const preview = media.find((i) => i.type === 'photo')?.blob || media[0]?.thumb;
+      const bg = preview ? ` style="--folder-bg:url('${URL.createObjectURL(preview)}')"` : '';
+      if (preview) urls.push(bg.match(/url\('(.+)'\)/)?.[1]);
+      return `<article class="folder-card${preview ? ' has-preview' : ''}"${bg}>
+        <div class="folder-card-top"><button class="folder-action" data-folder-camera="${f.id}" aria-label="${t('folderCamera')}">${icon('camera', 22)}</button><button class="folder-action" data-folder-video="${f.id}" aria-label="${t('folderVideo')}">${icon('video', 22)}</button><button class="folder-action" data-folder-settings="${f.id}" aria-label="${t('folderSettings')}">${icon('settings', 22)}</button></div>
+        <button class="folder-open" data-folder="${f.id}"><strong>${escapeHtml(f.name)}</strong><small>${t('folderStats', photos, videos)} <b>${count ? t('folderItems', count) : t('emptyFolder')}</b></small></button>
+      </article>`;
     }).join('') : `<div class="folder-empty">${icon('folder', 24)} ${t('noFolders')}</div>`;
   }
 
@@ -60,7 +69,7 @@ export async function mount(root, { arg, navigate }) {
     }).join('');
   }
 
-  async function load() { [items, folders] = await Promise.all([db.all(), db.allFolders()]); if (!dead) { drawFolders(); draw(); } }
+  async function load() { [items, folders] = await Promise.all([db.all(), db.allFolders()]); if (!dead) { draw(); drawFolders(); } }
 
   async function exportFolder() {
     const list = items.filter((i) => i.folderId === folderId);
@@ -81,6 +90,8 @@ export async function mount(root, { arg, navigate }) {
     if (tile) { const id = tile.dataset.id; if (!sel) return navigate('#/photo/' + id); sel.has(id) ? sel.delete(id) : sel.add(id); return draw(); }
     const open = e.target.closest('[data-folder]'); if (open) return navigate('#/gallery/' + open.dataset.folder);
     const cam = e.target.closest('[data-folder-camera]'); if (cam) return navigate('#/camera/' + cam.dataset.folderCamera);
+    const video = e.target.closest('[data-folder-video]'); if (video) return navigate('#/camera/' + video.dataset.folderVideo + '/video');
+    const folderSettings = e.target.closest('[data-folder-settings]'); if (folderSettings) return navigate('#/settings');
     const tb = e.target.closest('[data-tab]'); if (tb) { tab = tb.dataset.tab; return draw(); }
     const act = e.target.closest('[data-act]')?.dataset.act;
     if (act === 'back') return navigate('#/gallery');

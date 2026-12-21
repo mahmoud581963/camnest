@@ -78,6 +78,25 @@ test/     camnest.test.mjs
 
 - الفلتر يُطبَّق على الفيديو أثناء المعاينة فقط، التسجيل يحفظ الفيديو الأصلي بدون فلتر.
 - لتغيير الشعار: عدّل `src/icons/icon.svg` ثم شغّل `node scripts/make-icons.mjs` (يحتاج `sharp`).
-- لتحويله لتطبيق أندرويد/iOS لاحقاً يمكن لفّ مجلد `dist/` بـ Capacitor (لم يُجرَّب هنا).
+- مشروع Android مضاف داخل `android/` باستخدام Capacitor، مع حفظ الوسائط في ألبومات معرض الهاتف.
 
 MIT License
+
+## Android APK
+
+المشروع يحتوي الآن على مشروع Capacitor Android داخل `android/`. نسخة Android تستخدم `@capacitor-community/media` لإنشاء ألبوم لكل مجلد وحفظ الصور والفيديوهات في معرض الهاتف. المسار يكون مثل:
+
+```text
+Pictures/MahmoudCam/<folder-name>
+```
+
+لبناء APK على جهاز مثبت عليه Android Studio وAndroid SDK:
+
+```bash
+npm install
+npm run build
+npx cap sync android
+npx cap open android
+```
+
+من Android Studio اختر **Build → Build Bundle(s) / APK(s) → Build APK(s)**. نسخة المتصفح تبقى مدعومة، لكنها لا تملك صلاحية إنشاء ألبومات تلقائيًا داخل معرض الهاتف.

@@ -40,7 +40,7 @@ export function navigate(hash) {
 
 async function route() {
   const my = ++token;
-  const [name, arg] = location.hash.replace(/^#\/?/, '').split('/');
+  const [name, arg, subarg] = location.hash.replace(/^#\/?/, '').split('/');
   let key = name || (settings.onboarded ? 'camera' : 'onboarding');
   if (!views[key]) key = 'camera';
   if (!settings.onboarded) key = 'onboarding';
@@ -56,7 +56,7 @@ async function route() {
   try {
     const mod = await views[key]();
     if (my !== token) return;
-    const c = await mod.mount(view, { arg, navigate });
+    const c = await mod.mount(view, { arg, subarg, navigate });
     if (my !== token) { await c?.(); return; }
     cleanup = c;
   } catch (e) {

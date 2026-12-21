@@ -37,5 +37,5 @@ export function build() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const r = build();
-  console.log(`camNest built -> ${relative(process.cwd(), r.dist) || '.'} (${r.files} files, v${r.version})`);
+  console.log(`MahmoudCam built -> ${relative(process.cwd(), r.dist) || '.'} (${r.files} files, v${r.version})`);
 }

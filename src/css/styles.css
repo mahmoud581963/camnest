@@ -135,15 +135,20 @@ select { background: var(--surface2); border: 1px solid var(--line); border-radi
 
 /* gallery */
 .gal { padding-bottom: 24px; }
-.folders { display: grid; gap: 8px; }
-.folder-card { display: flex; align-items: stretch; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.folder-open { flex: 1; min-width: 0; display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr 1fr; align-items: center; column-gap: 10px; padding: 10px 12px; text-align: start; }
-.folder-open .ic { grid-row: 1 / 3; color: var(--accent); }
-.folder-open strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.folder-open small { color: var(--muted); }
-.folder-cam { width: 52px; display: grid; place-items: center; color: var(--accent); border-inline-start: 1px solid var(--line); }
+.folders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.folder-card { position: relative; min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border-radius: 24px; background: linear-gradient(145deg, #245aa9, #116ad7); border: 1px solid #ffffff22; box-shadow: 0 10px 22px #0004; isolation: isolate; }
+.folder-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--folder-bg); background-position: center; background-size: cover; opacity: .86; }
+.folder-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #08244c55 0%, #08244c11 38%, #000a 100%); }
+.folder-card-top { display: flex; gap: 8px; padding: 12px; }
+.folder-action { width: 44px; height: 44px; display: grid; place-items: center; color: #fff; background: #ffffff2b; border: 1px solid #ffffff24; border-radius: 14px; backdrop-filter: blur(8px); }
+.folder-action:active { transform: scale(.94); background: #fff5; }
+.folder-open { display: grid; gap: 5px; padding: 12px 14px 14px; color: #fff; text-align: start; text-shadow: 0 2px 8px #000b; }
+.folder-open strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 20px; }
+.folder-open small { display: flex; justify-content: space-between; gap: 6px; color: #fff; font-size: 12px; }
+.folder-open small b { padding: 4px 8px; border-radius: 999px; background: #111b; font-weight: 600; white-space: nowrap; }
 .folder-empty { color: var(--muted); display: flex; align-items: center; gap: 8px; padding: 8px 2px; font-size: 13px; }
 .folder-tools { display: flex; gap: 8px; }
+@media (max-width: 420px) { .folders { gap: 9px; } .folder-card { min-height: 165px; border-radius: 20px; } .folder-action { width: 38px; height: 38px; } .folder-open strong { font-size: 17px; } }
 .tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .tabs button { padding: 7px 16px; border-radius: 999px; background: var(--surface2); font-size: 13px; color: var(--muted); }
 .tabs button.on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
