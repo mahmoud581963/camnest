@@ -1,0 +1,15 @@
+{
+  "name": "camnest",
+  "version": "1.0.0",
+  "description": "camNest - a simulated photography app (installable PWA, zero dependencies)",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs --src",
+    "test": "node --test"
+  }
+}
